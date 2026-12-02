@@ -638,7 +638,7 @@ const SpotlightOverlay: React.FC<SpotlightOverlayProps> = ({
           <Svg height={coverHeight} width={coverWidth} style={StyleSheet.absoluteFill}>
             <Path
               ref={overlayPathRef}
-              d={overlayPathD}
+              d={motion === 'none' ? buildOverlayPath(shapeResult.kind === 'rect' ? roundedRectPath(shapeResult.x, shapeResult.y, shapeResult.width, shapeResult.height, shapeResult.rx) : shapeResult.d) : overlayPathD}
               fill={overlayColor}
               fillOpacity={overlayOpacity}
               fillRule="evenodd"
@@ -693,7 +693,7 @@ const SpotlightOverlay: React.FC<SpotlightOverlayProps> = ({
           <Svg height={coverHeight} width={coverWidth} style={StyleSheet.absoluteFill}>
             <Path
               ref={overlayPathRef}
-              d={overlayPathD}
+              d={motion === 'none' ? buildOverlayPath(shapeResult.kind === 'rect' ? roundedRectPath(shapeResult.x, shapeResult.y, shapeResult.width, shapeResult.height, shapeResult.rx) : shapeResult.d) : overlayPathD}
               fill={overlayColor}
               fillOpacity={overlayOpacity}
               fillRule="evenodd"
