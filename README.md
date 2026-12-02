@@ -943,26 +943,26 @@ Browse [good first issues](https://github.com/himanshu-lal4/react-native-tour-gu
 <details>
 <summary>Setup instructions (requires a GitHub personal access token)</summary>
 
-This package is also mirrored to GitHub Packages as `@himanshu-lal4/react-native-tour-guide`. Note that GitHub Packages requires authentication even for public packages, so installing from npm (see [Installation](#installation)) is recommended for most users.
+This package is also mirrored to GitHub Packages as `@tinsson/react-native-tour-guide`. Note that GitHub Packages requires authentication even for public packages, so installing from npm (see [Installation](#installation)) is recommended for most users.
 
 1. Create a GitHub [personal access token](https://github.com/settings/tokens) with the `read:packages` scope.
 2. Add the scope routing and token to your project's `.npmrc`:
 
 ```ini
-@himanshu-lal4:registry=https://npm.pkg.github.com
+@tinsson:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
 ```
 
-3. Install (only the `@himanshu-lal4` scope routes to GitHub — all other dependencies still come from npm):
+3. Install (only the `@tinsson` scope routes to GitHub — all other dependencies still come from npm):
 
 ```bash
-npm install @himanshu-lal4/react-native-tour-guide react-native-svg
+npm install @tinsson/react-native-tour-guide react-native-svg
 ```
 
 4. Import from the mirrored name:
 
 ```ts
-import { TourGuideProvider } from '@himanshu-lal4/react-native-tour-guide';
+import { TourGuideProvider } from '@tinsson/react-native-tour-guide';
 ```
 
 </details>

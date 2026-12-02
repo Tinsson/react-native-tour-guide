@@ -1,7 +1,7 @@
 name: Publish to GitHub Packages
 
 # Mirrors the npm release to GitHub Packages under the repo-owner scope
-# (@himanshu-lal4/...), which GitHub requires. The npm package name on
+# (@tinsson/...), which GitHub requires. The npm package name on
 # npmjs.com (@wrack/react-native-tour-guide) is unaffected.
 
 on:
@@ -30,7 +30,7 @@ jobs:
 
       - name: Publish to GitHub Packages
         run: |
-          npm pkg set name=@himanshu-lal4/react-native-tour-guide
+          npm pkg set name=@tinsson/react-native-tour-guide
           echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
           npm publish --registry=https://npm.pkg.github.com --ignore-scripts
         env:

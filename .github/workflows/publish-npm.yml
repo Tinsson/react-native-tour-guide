@@ -1,15 +1,19 @@
 name: Publish to npm
 
-# Publishes @wrack/react-native-tour-guide with provenance (the "verified"
+# Publishes @pgy-eu/react-native-tour-guide with provenance (the "verified"
 # badge on the npm page). Provenance can ONLY be generated from CI — a local
 # `npm publish` will never produce one.
 #
 # Auth uses npm Trusted Publishing (OIDC): no NPM_TOKEN secret is needed.
 # One-time setup on npmjs.com, under Settings → Trusted Publisher:
 #   Publisher:   GitHub Actions
-#   Repository:  himanshu-lal4/react-native-tour-guide
+#   Repository:  Tinsson/react-native-tour-guide
 #   Workflow:    publish-npm.yml
 #   Environment: (leave blank)
+#
+# The package name in package.json stays @wrack/react-native-tour-guide; the
+# name (and repository URL, which provenance requires to match the repo the
+# workflow runs in) are rewritten at publish time only.
 #
 # Until Trusted Publisher is configured, this workflow fails at the publish
 # step with an auth error — expected, not a bug in the workflow.
@@ -25,7 +29,7 @@ permissions:
 
 jobs:
   publish:
-    name: Publish @wrack/react-native-tour-guide
+    name: Publish @pgy-eu/react-native-tour-guide
     runs-on: ubuntu-latest
 
     steps:
@@ -45,6 +49,11 @@ jobs:
 
       - name: Build package
         run: yarn build
+
+      - name: Rewrite package name and repository for this npm package
+        run: |
+          npm pkg set name=@pgy-eu/react-native-tour-guide
+          npm pkg set repository.url=git+https://github.com/${{ github.repository }}.git
 
       - name: Publish to npm
         run: npm publish --provenance --access public --ignore-scripts
